@@ -29,6 +29,7 @@ You need [Claude Code](https://code.claude.com/docs/en/overview), Git and `jq`. 
 
    ```sh
    claude -p "Find the permission check in this repo. Is there a case it misses? Do not change any files." \
+     --model claude-opus-5-5 \
      --safe-mode \
      --permission-mode manual \
      --output-format stream-json \
@@ -36,6 +37,7 @@ You need [Claude Code](https://code.claude.com/docs/en/overview), Git and `jq`. 
    ```
 
    - `-p` runs one prompt without a chat window, so there is nobody to approve a command.
+   - `--model` picks the model from the article. Without it, you get your default one.
    - `--safe-mode` leaves out your own settings, such as `CLAUDE.md`, skills and hooks.
    - `--permission-mode manual` keeps the permission checks on.
 
