@@ -5,7 +5,7 @@ question about AI tools and answers it with a real run. Here is what you need to
 
 | Folder | Question | Article |
 |---|---|---|
-| `harness/` | Who read my code, the model or the harness? | Where the model ends and the harness begins, 2027-01-05 |
+| `harness/` | Who read my code, the model or the harness? | [Where the model ends and the harness begins](https://pavlatka.cz/posts/2026/20261229-where-the-model-ends-and-the-harness-begins/), 2026-12-29 |
 
 ## harness
 
