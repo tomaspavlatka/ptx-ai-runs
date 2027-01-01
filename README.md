@@ -6,6 +6,7 @@ question about AI tools and answers it with a real run. Here is what you need to
 | Folder | Question | Article |
 |---|---|---|
 | `harness/` | Who read my code, the model or the harness? | [Where the model ends and the harness begins](https://pavlatka.cz/posts/2026/20261229-where-the-model-ends-and-the-harness-begins/), 2026-12-29 |
+| `long-file/` | How much of my code did it really read? | [How much of my code did it really read?](https://pavlatka.cz/posts/2027/20270105-how-much-of-my-code-did-it-really-read/), 2027-01-05 |
 
 ## harness
 
@@ -49,6 +50,44 @@ You need [Claude Code](https://code.claude.com/docs/en/overview), Git and `jq`. 
 
 The run in the article is from 26 December 2026, with Claude Code 2.1.323 and the model Opus 5.5. It is one run. Yours
 can take other steps and give another answer.
+
+## long-file
+
+`long-file/repo/prices.ts` is the price list of an invented vet clinic: 2,977 lines and 240 functions. Each function does
+what its comment says, except one near the end. `make.ts` wrote the file and names the wrong function.
+
+You need the same tools as for `harness`, without the copying: `run.sh` copies only `prices.ts` to a new folder, so that
+Claude Code cannot see `make.ts`.
+
+1. Run the prompt, three times or more. It prints nothing until it ends:
+
+   ```sh
+   cd ptx-ai-runs/long-file
+   ./run.sh 1
+   ./run.sh 2
+   ./run.sh 3
+   ```
+
+   Each run saves its log as `run-<number>.jsonl`. `MODEL=<model> ./run.sh 4` uses another model.
+
+2. Show which lines of the file the harness sent to the model:
+
+   ```sh
+   ./coverage.sh run-1.jsonl prices.ts
+   ```
+
+   It counts the Read tool. Lines with `OTHER` are other tools, because their output can hold parts of the file too.
+
+3. Show every step and the answer:
+
+   ```sh
+   ./show.sh run-1.jsonl
+   ```
+
+The three runs in the article are from 1 January 2027, with Claude Code 2.1.323 and the model Opus 5.5. Your runs can take
+other steps: the limit for one read and the way Claude reads long files can change with the version.
+
+## Before you share a log
 
 A log contains paths from your computer. Look through it before you share it.
 
